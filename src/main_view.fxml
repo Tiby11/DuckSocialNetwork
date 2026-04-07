@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+    <HBox alignment="CENTER" spacing="20" style="-fx-background-color: #dddddd; -fx-padding: 10;">
+        <Label text="Duck Social Network - Admin Panel">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+        <Button text="Simulate User Login" onAction="#handleOpenLogin" style="-fx-background-color: #aaddaa; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Utilizatori">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS">
+                    <VBox spacing="5" style="-fx-padding: 5;">
+                        <Label text="Persoane" style="-fx-font-weight: bold;"/>
+                        <TableView fx:id="tablePersons" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colPersonId" text="ID" prefWidth="40"/>
+                                <TableColumn fx:id="colPersonUser" text="Username" prefWidth="80"/>
+                                <TableColumn fx:id="colPersonName" text="Nume" prefWidth="80"/>
+                                <TableColumn fx:id="colPersonEmail" text="Email" prefWidth="100"/>
+                                <TableColumn fx:id="colPersonEmp" text="Empatie" prefWidth="60"/>
+                            </columns>
+                        </TableView>
+                        <Pagination fx:id="pagPersons" maxPageIndicatorCount="3" pageCount="1"/>
+                    </VBox>
+                    <VBox spacing="5" style="-fx-padding: 5;">
+                        <Label text="Rate" style="-fx-font-weight: bold;"/>
+                        <TableView fx:id="tableDucks" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colDuckId" text="ID" prefWidth="40"/>
+                                <TableColumn fx:id="colDuckUser" text="Username" prefWidth="80"/>
+                                <TableColumn fx:id="colDuckType" text="Tip" prefWidth="100"/>
+                                <TableColumn fx:id="colDuckSpeed" text="Viteza" prefWidth="60"/>
+                            </columns>
+                        </TableView>
+                        <Pagination fx:id="pagDucks" maxPageIndicatorCount="3" pageCount="1"/>
+                    </VBox>
+                </SplitPane>
+                <Separator />
+                <HBox spacing="20" alignment="TOP_CENTER" prefHeight="180">
+                    <VBox spacing="5" style="-fx-border-color: gray; -fx-padding: 5; -fx-border-radius: 5;">
+                        <Label text="Adauga Persoana" style="-fx-font-weight: bold;"/>
+                        <GridPane hgap="5" vgap="5">
+                            <TextField fx:id="txtPUser" promptText="Username" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPEmail" promptText="Email" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <TextField fx:id="txtPPass" promptText="Parola" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPNume" promptText="Nume" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <TextField fx:id="txtPPrenume" promptText="Prenume" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPOcc" promptText="Ocupatie" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            <TextField fx:id="txtPBirth" promptText="Data Nasterii" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPEmp" promptText="Empatie (int)" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        </GridPane>
+                        <Button text="Adauga Persoana" onAction="#handleAddPerson" maxWidth="Infinity"/>
+                        <Button text="Sterge Selectat" onAction="#handleDeletePerson" style="-fx-text-fill: red;"/>
+                    </VBox>
+                    <VBox spacing="5" style="-fx-border-color: gray; -fx-padding: 5; -fx-border-radius: 5;">
+                        <Label text="Adauga Rata" style="-fx-font-weight: bold;"/>
+                        <GridPane hgap="5" vgap="5">
+                            <TextField fx:id="txtDUser" promptText="Username" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtDEmail" promptText="Email" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <TextField fx:id="txtDPass" promptText="Parola" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="comboDType" promptText="Tip Rata" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+                            <TextField fx:id="txtDSpeed" promptText="Viteza" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtDRes" promptText="Rezistenta" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        </GridPane>
+                        <Button text="Adauga Rata" onAction="#handleAddDuck" maxWidth="Infinity"/>
+                        <Button text="Sterge Selectat" onAction="#handleDeleteDuck" style="-fx-text-fill: red;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="Prietenii">
+            <SplitPane dividerPositions="0.6">
+                <VBox spacing="5" style="-fx-padding: 10;">
+                    <TableView fx:id="tableFriends" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colFrId" text="ID Prietenie" prefWidth="80"/>
+                            <TableColumn fx:id="colFrU1" text="User 1" prefWidth="150"/>
+                            <TableColumn fx:id="colFrU2" text="User 2" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+                    <Pagination fx:id="pagFriends" maxPageIndicatorCount="5"/>
+                </VBox>
+                <VBox spacing="15" style="-fx-padding: 20;" alignment="TOP_CENTER">
+                    <Label text="Gestionare Prietenii" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <VBox spacing="5" style="-fx-border-color: lightgray; -fx-padding: 10;">
+                        <Label text="Adauga Prietenie (ID-uri)"/>
+                        <TextField fx:id="txtFrId1" promptText="ID User 1"/>
+                        <TextField fx:id="txtFrId2" promptText="ID User 2"/>
+                        <Button text="Creeaza Prietenie" onAction="#handleAddFriendship" maxWidth="Infinity"/>
+                    </VBox>
+                    <Button text="Sterge Selectata" onAction="#handleDeleteFriendship" style="-fx-text-fill: red;" maxWidth="Infinity"/>
+                    <Separator/>
+                    <Button text="Afiseaza cea mai mare comunitate" onAction="#handleBiggestCommunity"/>
+                    <TextArea fx:id="txtAreaCommunity" prefHeight="100" editable="false" wrapText="true" promptText="Rezultat aici..."/>
+                </VBox>
+            </SplitPane>
+        </Tab>
+        <Tab text="Stoluri">
+            <SplitPane dividerPositions="0.6">
+                <VBox spacing="5" style="-fx-padding: 10;">
+                    <TableView fx:id="tableFlocks" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colFlockId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colFlockName" text="Nume Stol" prefWidth="120"/>
+                            <TableColumn fx:id="colFlockType" text="Tip" prefWidth="120"/>
+                            <TableColumn fx:id="colFlockMembers" text="Membri" prefWidth="250"/>
+                        </columns>
+                    </TableView>
+                    <Pagination fx:id="pagFlocks" maxPageIndicatorCount="5"/>
+                </VBox>
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <Label text="Gestionare Carduri" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <VBox spacing="5" style="-fx-border-color: lightgray; -fx-padding: 10;">
+                        <Label text="Creeaza Card Nou"/>
+                        <TextField fx:id="txtFlockName" promptText="Nume Card"/>
+                        <ComboBox fx:id="comboFlockType" promptText="Tip Card" maxWidth="Infinity"/>
+                        <Button text="Adauga Card" onAction="#handleAddFlock" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="5" style="-fx-border-color: lightgray; -fx-padding: 10;">
+                        <Label text="Adauga Membru (ID-uri)"/>
+                        <TextField fx:id="txtFlockIdTarget" promptText="ID Card"/>
+                        <TextField fx:id="txtDuckIdTarget" promptText="ID Rata"/>
+                        <Button text="Adauga Membru" onAction="#handleAddMemberToFlock" maxWidth="Infinity"/>
+                    </VBox>
+                    <Button text="Sterge Selectat" onAction="#handleDeleteFlock" style="-fx-text-fill: red;" maxWidth="Infinity"/>
+                </VBox>
+            </SplitPane>
+        </Tab>
+        <Tab text="Evenimente">
+            <SplitPane dividerPositions="0.6">
+                <VBox spacing="5" style="-fx-padding: 10;">
+                    <TableView fx:id="tableEvents" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colEvId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colEvName" text="Nume" prefWidth="120"/>
+                            <TableColumn fx:id="colEvDesc" text="Descriere" prefWidth="150"/>
+                            <TableColumn fx:id="colEvLanes" text="Culoare" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                    <Pagination fx:id="pagEvents" maxPageIndicatorCount="5"/>
+                </VBox>
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <Label text="Gestionare Evenimente" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <VBox spacing="5" style="-fx-border-color: lightgray; -fx-padding: 10;">
+                        <Label text="Creeaza Eveniment"/>
+                        <TextField fx:id="txtEvName" promptText="Nume Event"/>
+                        <TextField fx:id="txtEvDesc" promptText="Descriere"/>
+                        <CheckBox fx:id="checkIsRace" text="Este Cursă?"/>
+                        <TextField fx:id="txtEvLanes" promptText="Nr. Culoare (cursa)"/>
+                        <Button text="Adauga Eveniment" onAction="#handleAddEvent" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="5" style="-fx-border-color: lightgray; -fx-padding: 10;">
+                        <Label text="Abonare / Participare"/>
+                        <TextField fx:id="txtEvTargetId" promptText="ID Eveniment"/>
+                        <TextField fx:id="txtUserTargetId" promptText="ID User"/>
+                        <HBox spacing="5">
+                            <Button text="Aboneaza User" onAction="#handleSubscribe" HBox.hgrow="ALWAYS"/>
+                            <Button text="Adauga la Cursa" onAction="#handleAddToRace" HBox.hgrow="ALWAYS"/>
+                            <Button text="Porneste Cursa" onAction="#handleRunRace" maxWidth="Infinity"/>
+                        </HBox>
+                        <Button text="Dezaboneaza" onAction="#handleUnsubscribe" maxWidth="Infinity"/>
+                    </VBox>
+                    <Button text="Sterge Selectat" onAction="#handleDeleteEvent" style="-fx-text-fill: red;" maxWidth="Infinity"/>
+                </VBox>
+            </SplitPane>
+        </Tab>
+    </TabPane>
+</VBox>

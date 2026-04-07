@@ -1,0 +1,8 @@
+type,username,email,password,param1,param2,param3,param4,param5
+PERSON,john_doe,john@example.com,pass123,John,Doe,1990-05-15,Engineer,8
+PERSON,jane_smith,jane@example.com,pass456,Jane,Smith,1992-08-20,Teacher,9
+DUCK,speedy_duck,speedy@duck.com,quack1,SWIMMING,10.5,8.5
+DUCK,flappy_bird,flappy@duck.com,quack2,FLYING,12.0,7.0
+DUCK,super_duck,super@duck.com,quack3,FLYING_AND_SWIMMING,15.0,9.5
+DUCK,slow_swimmer,slow@duck.com,quack4,SWIMMING,8.0,9.0
+DUCK,fast_flyer,fast@duck.com,quack5,FLYING,14.0,6.5
